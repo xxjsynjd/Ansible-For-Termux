@@ -49,6 +49,37 @@ ansible --version
 
 `main` 已收齐 py3.14 一套可离线安装的轮子；各版本分支目前都指向同一基线，按需在对应分支补该版本的轮子与 `NOTES.md`。
 
+## 实测记录：ansible 8.2.0 / Python 3.14 / Android 17（小米平板 2410CRP4CC）
+
+依赖集合（10 个轮子，`pip install --no-index --find-links wheels ansible` 一次装完）：
+
+| 轮子 | 说明 |
+|---|---|
+| `ansible-8.2.0-py3-none-any.whl` | 集合包，43 MB |
+| `ansible_core-2.15.13-py3-none-any.whl` | `ansible 8.2.0` 要求 `ansible-core~=2.15.2` |
+| `resolvelib-1.0.1-py2.py3-none-any.whl` | **2.15 线要求 `<1.1.0`**，不能用 1.2.1 |
+| `jinja2` / `packaging` / `pycparser` | 纯 Python |
+| `cryptography` / `cffi` / `markupsafe` / `pyyaml` | `cp314 / android_24_arm64_v8a` 本地编 |
+
+验证结果：
+
+```
+ansible [core 2.15.13]
+  python version = 3.14.10 ... [Clang 21.0.0]
+  jinja version = 3.1.6
+
+localhost | SUCCESS => { "ping": "pong" }
+localhost | CHANGED | rc=0 >> aarch64
+```
+
+**必须设的一个环境变量**：
+
+```bash
+export ANSIBLE_REMOTE_TEMP=$HOME/.ansible/tmp
+```
+
+不设的话，Ansible 会把 `remote_tmp` 解析成 `/data/.ansible/tmp`——那是 uid 在 passwd 里的 home，不是 `$HOME`（`/data/data/com.termux/files/home`），Termux 无写权限，模块传输阶段直接 `No such file or directory: b'/data/.ansible/...'`。
+
 作者：沈诗淳（xxjsynjd）
 
 ## 许可
