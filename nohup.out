@@ -1,0 +1,6 @@
+2026/12/17 06:30:13 client: Connecting to ws://47.117.1.5:4446
+2026/12/17 06:30:14 client: Connected (Latency 96.038541ms)
+2026/12/17 06:34:21 client: Disconnected
+2026/12/17 06:34:21 client: Connection error: read tcp 172.16.0.1:56904->47.117.1.5:4446: read: software caused connection abort
+2026/12/17 06:34:21 client: Retrying in 100ms...
+2026/12/17 06:34:21 client: Connected (Latency 95.465364ms)
