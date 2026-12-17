@@ -49,9 +49,9 @@ ansible --version
 
 `main` 已收齐 py3.14 一套可离线安装的轮子；各版本分支目前都指向同一基线，按需在对应分支补该版本的轮子与 `NOTES.md`。
 
-## 实测记录：ansible 8.2.0 / Python 3.14 / Android 17（小米平板 2410CRP4CC）
+## 实测记录（Python 3.14 / Android 17 / 小米平板 2410CRP4CC）
 
-依赖集合（10 个轮子，`pip install --no-index --find-links wheels ansible` 一次装完）：
+依赖集合（每版 10 个轮子，`pip install --no-index --find-links wheels ansible` 一次装完）：
 
 | 轮子 | 说明 |
 |---|---|
@@ -61,15 +61,20 @@ ansible --version
 | `jinja2` / `packaging` / `pycparser` | 纯 Python |
 | `cryptography` / `cffi` / `markupsafe` / `pyyaml` | `cp314 / android_24_arm64_v8a` 本地编 |
 
-验证结果：
+已验证的版本组合（同一台平板，Python 3.14.10 / Clang 21 / Android 17）：
+
+| ansible | ansible-core | resolvelib | 通过了什么 |
+|---|---|---|---|
+| `8.2.0` | `2.15.13` | `1.0.1` | `ansible --version`、`ping`、`command` |
+| `9.2.0` | `2.16.20` | `1.0.1` | `ansible --version`、`ping`、`command`、`ansible-playbook` |
 
 ```
-ansible [core 2.15.13]
+ansible [core 2.16.20]
   python version = 3.14.10 ... [Clang 21.0.0]
   jinja version = 3.1.6
 
 localhost | SUCCESS => { "ping": "pong" }
-localhost | CHANGED | rc=0 >> aarch64
+localhost | CHANGED | rc=0 >> 2410CRP4CC
 ```
 
 **必须设的一个环境变量**：
